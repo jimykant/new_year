@@ -103,7 +103,7 @@ document.body.append(heartLayer);
 // Create floating hearts
 function releaseHeartBalloon() {
 
-  if (document.hidden || heartLayer.childElementCount >= 40) {
+  if (document.hidden || heartLayer.childElementCount >= 35) {
     return;
   }
 
@@ -153,7 +153,7 @@ function releaseHeartBalloon() {
 
 }
 
-setInterval(releaseHeartBalloon, 400);
+setInterval(releaseHeartBalloon, 600);
 
 
 // Create falling petals
