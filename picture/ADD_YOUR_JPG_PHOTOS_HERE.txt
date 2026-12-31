@@ -1,0 +1,1 @@
+Copy your JPG photos into this folder, then double-click Make photo list.bat in the main folder.
