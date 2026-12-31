@@ -1,123 +1,1336 @@
+
+/* ========================================
+   1. FONTS AND GLOBAL SETTINGS
+======================================== */
+
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap');
-:root{--berry:#8d254b;--rose:#e65f85;--pink:#f7c6d4;--pale:#fff0f4;--cream:#fffaf8;--text:#61223d;--soft:#8b5268;--gold:#bd8b53}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:82px}body{margin:0;background:var(--pale);color:var(--text);font-family:'DM Sans',sans-serif;overflow-x:hidden}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;touch-action:manipulation}a,button,.reason,.wish,.moment,.photo{-webkit-tap-highlight-color:transparent}
-.progress{position:fixed;z-index:50;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#e85e87,#f3b6c8,#d5a15f)}
-.nav{position:fixed;z-index:40;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:15px clamp(16px,5vw,65px);background:#fff8f5eF;backdrop-filter:blur(12px);border-bottom:1px solid #e9b7c544;transition:.3s}.brand{font:italic 22px 'Playfair Display';color:var(--berry)}.brand span{color:var(--rose)}.links{display:flex;gap:22px}.links a{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:#87445f}.links a:hover{color:var(--rose)}.menu{display:none;border:1px solid #e6b3c2;background:#fff8f5;color:var(--berry);border-radius:50%;width:40px;height:40px}
-.hero{min-height:100svh;position:relative;display:grid;place-items:center;text-align:center;padding:120px 22px 85px;overflow:hidden;background:linear-gradient(145deg,#fff2f5 0%,#fbd7e1 45%,#f6c1d1 100%)}.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,#fff9 0%,transparent 58%),url("data:image/svg+xml,%3Csvg width='140' height='140' viewBox='0 0 140 140' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23d77a98' stroke-opacity='.12'%3E%3Cpath d='M70 8 C45 35 35 45 8 70 C35 95 45 105 70 132 C95 105 105 95 132 70 C105 45 95 35 70 8Z'/%3E%3C/g%3E%3C/svg%3E");opacity:.85}
-.hero-inner{position:relative;z-index:2;max-width:850px}.tiny{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:#a04a68}.script{font:clamp(3.3rem,10vw,7.8rem)/.98 'Great Vibes',cursive;color:#9b3156;margin:20px 0 8px;text-shadow:0 4px 20px #fff9}.hero h2{font:italic clamp(1.3rem,3vw,2rem) 'Playfair Display';font-weight:400;color:#79334f;margin:5px 0 20px}.hero p{max-width:610px;margin:0 auto;color:#78445a;line-height:1.9;font-size:14px}.hero-buttons{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 23px;border-radius:99px;background:#9b3156;color:white;border:1px solid #9b3156;box-shadow:0 8px 22px #9b31562b;font-size:10px;letter-spacing:.13em;text-transform:uppercase;transition:transform .42s cubic-bezier(.22,.8,.24,1),box-shadow .42s cubic-bezier(.22,.8,.24,1),background .3s}.btn:hover{transform:translateY(-3px);box-shadow:0 12px 26px #9b315644;background:#b33e67}.btn.alt{background:#fff9;color:#8e2d51;border-color:#d78ca5}.btn.alt:hover{background:#fff}
-.hero-heart{font-size:35px;color:#df6288;display:inline-block;animation:heartbeat 1.8s ease-in-out infinite}.scroll{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);font-size:9px;letter-spacing:.22em;color:#9b6075;text-transform:uppercase}
-.petal{position:fixed;top:-35px;z-index:3;pointer-events:none;color:#df7897;opacity:.5;animation:petalFall linear forwards}
-.section{padding:clamp(75px,9vw,115px) clamp(20px,7vw,100px)}.section.white{background:#fffaf8;color:#61223d}.section.pink{background:linear-gradient(135deg,#ffe9ef,#f9d4df);color:#61223d}.section.berry{background:linear-gradient(135deg,#8e3153,#b94d70);color:#fff8fa}.section.berry .kicker{color:#ffe1e9}.kicker{text-align:center;text-transform:uppercase;letter-spacing:.25em;font-size:9px;color:#b65b79}.title{text-align:center;font:400 clamp(2.3rem,5.6vw,4.6rem)/1.15 'Playfair Display';margin:13px 0 15px;color:inherit}.title em{color:#d34e79}.berry .title em{color:#ffd3df}.desc{text-align:center;max-width:650px;margin:0 auto 42px;font-size:13px;line-height:1.9;color:#87566b}.berry .desc{color:#ffe5ec}
-.letter-wrap{max-width:760px;margin:auto;background:#fff;border:1px solid #f1cad5;border-radius:5px;padding:clamp(25px,5vw,55px);box-shadow:0 18px 55px #8e315318;position:relative}.letter-wrap:before{content:"♡";position:absolute;right:22px;top:12px;color:#e5a2b7;font-size:28px}.letter-wrap p{font:clamp(1.05rem,2vw,1.22rem)/1.9 'Playfair Display';color:#69324a;margin:0 0 17px}.letter-wrap .sign{font:italic 28px 'Great Vibes';color:#c34e75;text-align:right;margin:25px 0 0}
-.timeline{max-width:850px;margin:auto;position:relative}.timeline:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:#f2b5c8}.moment{width:50%;padding:0 42px 42px 0;position:relative}.moment:nth-child(even){margin-left:50%;padding:0 0 42px 42px}.moment:after{content:"♥";position:absolute;right:-13px;top:0;width:26px;height:26px;border-radius:50%;background:#fff;color:#d34e79;display:grid;place-items:center;font-size:11px;box-shadow:0 2px 10px #6b21401c}.moment:nth-child(even):after{right:auto;left:-13px}.moment small{color:#f4b8ca;text-transform:uppercase;letter-spacing:.18em;font-size:9px}.moment h3{font:400 1.65rem 'Playfair Display';margin:8px 0;color:#fff}.moment p{font-size:12px;line-height:1.85;color:#ffebf0;margin:0}
-.reasons{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;max-width:1000px;margin:auto}.reason{padding:26px 22px;background:#fff;border:1px solid #f2d3dc;border-radius:8px;box-shadow:0 10px 26px #a03a5d0c;transition:transform .55s cubic-bezier(.2,.75,.2,1),box-shadow .55s cubic-bezier(.2,.75,.2,1),border-color .35s}.reason:hover{transform:translateY(-7px);box-shadow:0 16px 35px #a03a5d1a}.reason span{font-size:24px}.reason,.wish,.moment{cursor:pointer}.reason:active,.wish:active,.moment:active{transform:scale(.985)}.reason.touched,.wish.touched{border-color:#df7897;box-shadow:0 14px 34px #a03a5d22}.tap-note{display:block;margin-top:12px;color:#c04b73;font-size:10px;letter-spacing:.04em;opacity:0;transform:translateY(5px);transition:opacity .35s ease,transform .35s ease}.touched .tap-note{opacity:1;transform:translateY(0)}.reason h3{font:400 1.35rem 'Playfair Display';margin:14px 0 7px;color:#8e3153}.reason p{font-size:11px;line-height:1.8;color:#81586a;margin:0}
-.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;max-width:1050px;margin:auto}.photo{margin:0;background:#fff;padding:9px 9px 30px;border-radius:4px;box-shadow:0 10px 30px #8e31531b;cursor:pointer;transition:transform .4s,box-shadow .4s}.photo:nth-child(3n+2){transform:translateY(17px) rotate(1deg)}.photo:nth-child(3n+1){transform:rotate(-1deg)}.photo:hover{transform:translateY(-5px) rotate(0) scale(1.02);box-shadow:0 18px 35px #8e31532b}.photo img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:2px}.photo figcaption{text-align:center;font:500 14px/1.5 'DM Sans',sans-serif;color:#64223e;padding:12px 6px 2px;min-height:42px;letter-spacing:.01em;overflow-wrap:anywhere}.empty{grid-column:1/-1;text-align:center;background:#fff;border:1px dashed #dc9caf;border-radius:8px;padding:35px;color:#79465d;line-height:1.9}
-.wishes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:1000px;margin:auto}.wish{padding:25px 20px;border-radius:8px;background:#fff8fb;color:#71334e;min-height:165px;box-shadow:0 10px 24px #6d1f3c12}.wish span{font-size:25px}.wish h3{font:400 1.3rem 'Playfair Display';margin:12px 0 7px}.wish p{font-size:11px;line-height:1.8;color:#80596b;margin:0}
-.countdown{text-align:center;margin:30px auto 0}.count-grid{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.count-box{min-width:76px;background:#fff9;border:1px solid #edbdcb;border-radius:10px;padding:13px 10px;color:#8d3154}.count-box b{display:block;font:28px 'Playfair Display'}.count-box small{font-size:8px;text-transform:uppercase;letter-spacing:.15em}
-.final{padding:100px 20px;text-align:center;background:linear-gradient(145deg,#ffe9ef,#f6c6d5 55%,#fbdfe7);color:#792b4a}.final .script{font-size:clamp(3.5rem,9vw,7rem)}.final p{max-width:620px;margin:15px auto 25px;line-height:1.9;font-size:13px;color:#78445a}.footer{text-align:center;padding:24px;background:#fff6f8;color:#a56c82;font-size:9px;letter-spacing:.18em}
-.music{position:fixed;right:18px;bottom:18px;z-index:45;width:52px;height:52px;border:0;border-radius:50%;background:#9b3156;color:white;box-shadow:0 8px 24px #7f23433d;font-size:19px}.music.playing{animation:musicPulse 2s ease-in-out infinite}.music-tip{position:fixed;right:18px;bottom:80px;z-index:45;background:#fff;color:#71334e;border:1px solid #efc8d3;border-radius:12px;padding:12px 15px;font-size:11px;line-height:1.6;display:none;max-width:min(280px,calc(100vw - 36px));box-shadow:0 12px 35px #71334e20}.music:active{transform:scale(.92)}.music{transition:transform .25s ease,box-shadow .35s ease}
-.modal{position:fixed;inset:0;background:#321322ed;z-index:60;display:none;align-items:center;justify-content:center;padding:20px}.modal.show{display:flex}.modal img{max-width:92vw;max-height:84vh;object-fit:contain;border:8px solid white;box-shadow:0 20px 70px #0005}.modal button{position:absolute;top:18px;right:18px;width:42px;height:42px;border-radius:50%;border:1px solid #fff8;background:#fff2;color:white;font-size:23px}
-.reveal{opacity:0;transform:translate3d(0,26px,0);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.16,1,.3,1);will-change:opacity,transform}.reveal.in{opacity:1;transform:translateY(0)}
-@keyframes heartPop{0%{transform:scale(.65);opacity:0}45%{transform:scale(1.2);opacity:1}100%{transform:scale(1);opacity:1}}@keyframes heartbeat{0%,100%{transform:scale(1)}50%{transform:scale(1.16)}}@keyframes petalFall{to{transform:translate3d(40px,110vh,0) rotate(300deg);opacity:0}}@keyframes musicPulse{50%{box-shadow:0 0 0 9px #9b31561c,0 8px 24px #7f23433d}}
-@media(max-width:760px){.links{display:none;position:absolute;top:62px;right:12px;flex-direction:column;gap:16px;background:#fffaf8;padding:20px;border:1px solid #f0c9d4;border-radius:10px;box-shadow:0 12px 30px #7f23431a}.links.open{display:flex}.menu{display:block}.timeline:before{left:11px}.moment,.moment:nth-child(even){width:100%;margin:0;padding:0 0 35px 42px}.moment:after,.moment:nth-child(even):after{left:-1px;right:auto}.reasons,.wishes{grid-template-columns:repeat(2,1fr)}.gallery{grid-template-columns:repeat(2,1fr);gap:12px}.photo:nth-child(n){transform:none}.section{padding:75px 20px}}
-@media(max-width:430px){.reasons,.wishes{grid-template-columns:1fr}.hero h2{font-size:1.25rem}.hero p{font-size:13px}.gallery{grid-template-columns:repeat(2,1fr)}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition:none!important;scroll-behavior:auto!important}}
 
-
-/* Photo captions: readable on phones, tablets and desktop */
-.photo figcaption {
-  font-size: clamp(12px, 1.05vw, 14px);
-  font-weight: 600;
-  line-height: 1.5;
-  color: #64223e;
-  text-shadow: none;
+:root {
+  --berry: #8d254b;
+  --rose: #e65f85;
+  --pink: #f7c6d4;
+  --pale: #fff0f4;
+  --cream: #fffaf8;
+  --text: #61223d;
+  --soft: #8b5268;
+  --gold: #bd8b53;
 }
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 82px;
+}
+
+body {
+  margin: 0;
+  background: var(--pale);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+a,
+button,
+.reason,
+.wish,
+.moment,
+.photo {
+  -webkit-tap-highlight-color: transparent;
+}
+
+
+/* ========================================
+   2. READING PROGRESS BAR
+======================================== */
+
+.progress {
+  position: fixed;
+  z-index: 50;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0;
+  background: linear-gradient(
+    90deg,
+    #e85e87,
+    #f3b6c8,
+    #d5a15f
+  );
+}
+
+
+/* ========================================
+   3. NAVIGATION
+======================================== */
+
+.nav {
+  position: fixed;
+  z-index: 40;
+  top: 0;
+  left: 0;
+  right: 0;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 15px clamp(16px, 5vw, 65px);
+
+  background: #fff8f5ef;
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid #e9b7c544;
+
+  transition: .3s;
+}
+
+.brand {
+  font: italic 22px 'Playfair Display';
+  color: var(--berry);
+}
+
+.brand span {
+  color: var(--rose);
+}
+
+.links {
+  display: flex;
+  gap: 22px;
+}
+
+.links a {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: #87445f;
+}
+
+.links a:hover {
+  color: var(--rose);
+}
+
+.menu {
+  display: none;
+  border: 1px solid #e6b3c2;
+  background: #fff8f5;
+  color: var(--berry);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+}
+
+
+/* ========================================
+   4. HERO SECTION
+======================================== */
+
+.hero {
+  min-height: 100svh;
+  position: relative;
+
+  display: grid;
+  place-items: center;
+
+  text-align: center;
+  padding: 120px 22px 85px;
+  overflow: hidden;
+
+  background: linear-gradient(
+    145deg,
+    #fff2f5 0%,
+    #fbd7e1 45%,
+    #f6c1d1 100%
+  );
+}
+
+.hero:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 55%,
+      #fff9 0%,
+      transparent 58%
+    ),
+    url("data:image/svg+xml,%3Csvg width='140' height='140' viewBox='0 0 140 140' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23d77a98' stroke-opacity='.12'%3E%3Cpath d='M70 8 C45 35 35 45 8 70 C35 95 45 105 70 132 C95 105 105 95 132 70 C105 45 95 35 70 8Z'/%3E%3C/g%3E%3C/svg%3E");
+
+  opacity: .85;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 850px;
+}
+
+.tiny {
+  font-size: 10px;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  color: #a04a68;
+}
+
+.script {
+  font: clamp(3.3rem, 10vw, 7.8rem)/.98 'Great Vibes', cursive;
+  color: #9b3156;
+  margin: 20px 0 8px;
+  text-shadow: 0 4px 20px #fff9;
+}
+
+.hero h2 {
+  font: italic clamp(1.3rem, 3vw, 2rem) 'Playfair Display';
+  font-weight: 400;
+  color: #79334f;
+  margin: 5px 0 20px;
+}
+
+.hero p {
+  max-width: 610px;
+  margin: 0 auto;
+  color: #78445a;
+  line-height: 1.9;
+  font-size: 14px;
+}
+
+.hero-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 14px 23px;
+  border-radius: 99px;
+
+  background: #9b3156;
+  color: white;
+  border: 1px solid #9b3156;
+
+  box-shadow: 0 8px 22px #9b31562b;
+
+  font-size: 10px;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+
+  transition:
+    transform .42s,
+    box-shadow .42s,
+    background .3s;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 26px #9b315644;
+  background: #b33e67;
+}
+
+.btn.alt {
+  background: #fff9;
+  color: #8e2d51;
+  border-color: #d78ca5;
+}
+
+.btn.alt:hover {
+  background: #fff;
+}
+
+.hero-heart {
+  font-size: 35px;
+  color: #df6288;
+  display: inline-block;
+  animation: heartbeat 1.8s ease-in-out infinite;
+}
+
+.scroll {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  font-size: 9px;
+  letter-spacing: .22em;
+  color: #9b6075;
+  text-transform: uppercase;
+}
+
+
+/* ========================================
+   5. GENERAL SECTIONS
+======================================== */
+
+.section {
+  padding: clamp(75px, 9vw, 115px)
+             clamp(20px, 7vw, 100px);
+}
+
+.section.white {
+  background: #fffaf8;
+  color: #61223d;
+}
+
+.section.pink {
+  background: linear-gradient(135deg, #ffe9ef, #f9d4df);
+  color: #61223d;
+}
+
+.section.berry {
+  background: linear-gradient(135deg, #8e3153, #b94d70);
+  color: #fff8fa;
+}
+
+.section.berry .kicker {
+  color: #ffe1e9;
+}
+
+.kicker {
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: .25em;
+  font-size: 9px;
+  color: #b65b79;
+}
+
+.title {
+  text-align: center;
+  font: 400 clamp(2.3rem, 5.6vw, 4.6rem)/1.15 'Playfair Display';
+  margin: 13px 0 15px;
+  color: inherit;
+}
+
+.title em {
+  color: #d34e79;
+}
+
+.berry .title em {
+  color: #ffd3df;
+}
+
+.desc {
+  text-align: center;
+  max-width: 650px;
+  margin: 0 auto 42px;
+
+  font-size: 13px;
+  line-height: 1.9;
+  color: #87566b;
+}
+
+.berry .desc {
+  color: #ffe5ec;
+}
+
+
+/* ========================================
+   6. LOVE LETTER
+======================================== */
+
+.letter-wrap {
+  max-width: 760px;
+  margin: auto;
+
+  background: #fff;
+  border: 1px solid #f1cad5;
+  border-radius: 5px;
+
+  padding: clamp(25px, 5vw, 55px);
+
+  box-shadow: 0 18px 55px #8e315318;
+
+  position: relative;
+}
+
+.letter-wrap:before {
+  content: "♡";
+  position: absolute;
+  right: 22px;
+  top: 12px;
+
+  color: #e5a2b7;
+  font-size: 28px;
+}
+
+.letter-wrap p {
+  font: clamp(1.05rem, 2vw, 1.22rem)/1.9 'Playfair Display';
+  color: #69324a;
+  margin: 0 0 17px;
+}
+
+.letter-wrap .sign {
+  font: italic 28px 'Great Vibes';
+  color: #c34e75;
+  text-align: right;
+  margin: 25px 0 0;
+}
+
+
+/* ========================================
+   7. OUR STORY TIMELINE
+======================================== */
+
+.timeline {
+  max-width: 850px;
+  margin: auto;
+  position: relative;
+}
+
+.timeline:before {
+  content: "";
+  position: absolute;
+
+  left: 50%;
+  top: 0;
+  bottom: 0;
+
+  width: 2px;
+  background: #f2b5c8;
+}
+
+.moment {
+  width: 50%;
+  padding: 0 42px 42px 0;
+  position: relative;
+}
+
+.moment:nth-child(even) {
+  margin-left: 50%;
+  padding: 0 0 42px 42px;
+}
+
+.moment:after {
+  content: "♥";
+  position: absolute;
+
+  right: -13px;
+  top: 0;
+
+  width: 26px;
+  height: 26px;
+
+  border-radius: 50%;
+  background: #fff;
+  color: #d34e79;
+
+  display: grid;
+  place-items: center;
+
+  font-size: 11px;
+  box-shadow: 0 2px 10px #6b21401c;
+}
+
+.moment:nth-child(even):after {
+  right: auto;
+  left: -13px;
+}
+
+.moment small {
+  color: #f4b8ca;
+  text-transform: uppercase;
+  letter-spacing: .18em;
+  font-size: 9px;
+}
+
+.moment h3 {
+  font: 400 1.65rem 'Playfair Display';
+  margin: 8px 0;
+  color: #fff;
+}
+
+.moment p {
+  font-size: 12px;
+  line-height: 1.85;
+  color: #ffebf0;
+  margin: 0;
+}
+
+
+/* ========================================
+   8. REASONS CARDS
+======================================== */
+
+.reasons {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+
+  max-width: 1000px;
+  margin: auto;
+}
+
+.reason {
+  padding: 26px 22px;
+
+  background: #fff;
+  border: 1px solid #f2d3dc;
+  border-radius: 8px;
+
+  box-shadow: 0 10px 26px #a03a5d0c;
+
+  transition:
+    transform .55s,
+    box-shadow .55s,
+    border-color .35s;
+}
+
+.reason:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 16px 35px #a03a5d1a;
+}
+
+.reason span {
+  font-size: 24px;
+}
+
+.reason h3 {
+  font: 400 1.35rem 'Playfair Display';
+  margin: 14px 0 7px;
+  color: #8e3153;
+}
+
+.reason p {
+  font-size: 11px;
+  line-height: 1.8;
+  color: #81586a;
+  margin: 0;
+}
+
+
+/* ========================================
+   9. 2027 WISHES CARDS
+======================================== */
+
+.wishes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+
+  max-width: 1000px;
+  margin: auto;
+}
+
+.wish {
+  padding: 25px 20px;
+
+  border-radius: 8px;
+  background: #fff8fb;
+  color: #71334e;
+
+  min-height: 165px;
+
+  box-shadow: 0 10px 24px #6d1f3c12;
+}
+
+.wish span {
+  font-size: 25px;
+}
+
+.wish h3 {
+  font: 400 1.3rem 'Playfair Display';
+  margin: 12px 0 7px;
+}
+
+.wish p {
+  font-size: 11px;
+  line-height: 1.8;
+  color: #80596b;
+  margin: 0;
+}
+
+
+/* ========================================
+   10. TAP TO REVEAL
+   STORY, REASONS AND WISHES CARDS
+======================================== */
+
+.reason,
+.wish,
+.moment {
+  cursor: pointer;
+}
+
+.reason:active,
+.wish:active,
+.moment:active {
+  transform: scale(.985);
+}
+
+.reason.touched,
+.wish.touched {
+  border-color: #df7897;
+  box-shadow: 0 14px 34px #a03a5d22;
+}
+
+
+/* Tap instruction */
+.moment .tap-hint,
+.reason .tap-hint,
+.wish .tap-hint {
+  display: inline-block;
+
+  margin-top: 22px;
+  padding: 8px 14px;
+
+  border: 1px solid #edb5c7;
+  border-radius: 30px;
+
+  background: #fff2f6;
+  color: #bd4770;
+
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .08em;
+
+  animation: none;
+  transition:
+    background-color .25s ease,
+    color .25s ease,
+    border-color .25s ease,
+    transform .25s ease,
+    box-shadow .25s ease;
+  box-shadow: 0 3px 10px #9b315610;
+}
+
+.moment .tap-hint:hover,
+.reason .tap-hint:hover,
+.wish .tap-hint:hover {
+  background: #ffffff;
+  color: #8d254b;
+  border-color: #d98aa5;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 14px #9b31561c;
+}
+
+
+/* Hide instruction after tapping */
+.moment.touched .tap-hint,
+.reason.touched .tap-hint,
+.wish.touched .tap-hint {
+  display: none;
+}
+
+/* Make revealed Story messages clearly visible */
+.moment .tap-note {
+  color: #fff1a8;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.8;
+  text-shadow: 0 1px 3px #4b1730;
+}
+
+/* Hidden personal messages */
+.tap-note {
+  display: block;
+
+  margin-top: 12px;
+
+  color: #c04b73;
+  font-size: 10px;
+  letter-spacing: .04em;
+
+  opacity: 0;
+  transform: translateY(5px);
+
+  transition:
+    opacity .35s ease,
+    transform .35s ease;
+}
+
+
+/* Show messages when a card is opened */
+.touched .tap-note {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+/* ========================================
+   11. PHOTO GALLERY
+======================================== */
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 17px;
+
+  max-width: 1050px;
+  margin: auto;
+}
+
+.photo {
+  margin: 0;
+
+  background: #fff;
+  padding: 9px 9px 30px;
+
+  border-radius: 4px;
+
+  box-shadow: 0 10px 30px #8e31531b;
+
+  cursor: pointer;
+
+  transition:
+    transform .4s,
+    box-shadow .4s;
+}
+
+.photo:nth-child(3n+2) {
+  transform: translateY(17px) rotate(1deg);
+}
+
+.photo:nth-child(3n+1) {
+  transform: rotate(-1deg);
+}
+
+.photo:hover {
+  transform: translateY(-5px) rotate(0) scale(1.02);
+  box-shadow: 0 18px 35px #8e31532b;
+}
+
+.photo img {
+  display: block;
+
+  width: 100%;
+  aspect-ratio: 4/5;
+
+  object-fit: cover;
+
+  border-radius: 2px;
+}
+
+.photo figcaption {
+  text-align: center;
+
+  font: 600 clamp(12px, 1.05vw, 14px)/1.5 'DM Sans', sans-serif;
+
+  color: #64223e;
+
+  padding: 12px 6px 2px;
+  min-height: 42px;
+
+  letter-spacing: .01em;
+  overflow-wrap: anywhere;
+}
+
+.empty {
+  grid-column: 1/-1;
+
+  text-align: center;
+
+  background: #fff;
+  border: 1px dashed #dc9caf;
+  border-radius: 8px;
+
+  padding: 35px;
+
+  color: #79465d;
+  line-height: 1.9;
+}
+
+
+/* ========================================
+   12. COUNTDOWN
+======================================== */
+
+.countdown {
+  text-align: center;
+  margin: 30px auto 0;
+}
+
+.count-grid {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.count-box {
+  min-width: 76px;
+
+  background: #fff9;
+  border: 1px solid #edbdcb;
+  border-radius: 10px;
+
+  padding: 13px 10px;
+
+  color: #8d3154;
+}
+
+.count-box b {
+  display: block;
+  font: 28px 'Playfair Display';
+}
+
+.count-box small {
+  font-size: 8px;
+  text-transform: uppercase;
+  letter-spacing: .15em;
+}
+
+
+/* ========================================
+   13. FINAL MESSAGE AND FOOTER
+======================================== */
+
+.final {
+  padding: 100px 20px;
+
+  text-align: center;
+
+  background: linear-gradient(
+    145deg,
+    #ffe9ef,
+    #f6c6d5 55%,
+    #fbdfe7
+  );
+
+  color: #792b4a;
+}
+
+.final .script {
+  font-size: clamp(3.5rem, 9vw, 7rem);
+}
+
+.final p {
+  max-width: 620px;
+  margin: 15px auto 25px;
+
+  line-height: 1.9;
+  font-size: 13px;
+
+  color: #78445a;
+}
+
+.footer {
+  text-align: center;
+
+  padding: 24px;
+
+  background: #fff6f8;
+  color: #a56c82;
+
+  font-size: 9px;
+  letter-spacing: .18em;
+}
+
+
+/* ========================================
+   14. MUSIC PLAYER
+======================================== */
+
+.music {
+  position: fixed;
+
+  right: 18px;
+  bottom: 18px;
+
+  z-index: 45;
+
+  width: 52px;
+  height: 52px;
+
+  border: 0;
+  border-radius: 50%;
+
+  background: #9b3156;
+  color: white;
+
+  box-shadow: 0 8px 24px #7f23433d;
+
+  font-size: 19px;
+
+  transition:
+    transform .25s ease,
+    box-shadow .35s ease;
+}
+
+.music.playing {
+  animation: musicPulse 2s ease-in-out infinite;
+}
+
+.music:active {
+  transform: scale(.92);
+}
+
+.music-tip {
+  position: fixed;
+
+  right: 18px;
+  bottom: 80px;
+
+  z-index: 45;
+
+  background: #fff;
+  color: #71334e;
+
+  border: 1px solid #efc8d3;
+  border-radius: 12px;
+
+  padding: 12px 15px;
+
+  font-size: 11px;
+  line-height: 1.6;
+
+  display: none;
+
+  max-width: min(280px, calc(100vw - 36px));
+
+  box-shadow: 0 12px 35px #71334e20;
+}
+
+
+/* Music instruction */
+.music-hint {
+  position: fixed;
+
+  right: 82px;
+  bottom: 28px;
+
+  z-index: 44;
+
+  padding: 10px 14px;
+
+  border: 1px solid #efc2d0;
+  border-radius: 999px;
+
+  background: #fffaf8;
+  color: #71334e;
+
+  box-shadow: 0 7px 22px #71334e20;
+
+  font: 600 11px/1.3 'DM Sans', sans-serif;
+
+  letter-spacing: .01em;
+  white-space: nowrap;
+
+  pointer-events: none;
+
+  animation: hintBreathe 2.8s ease-in-out infinite;
+}
+
+.music-hint span {
+  color: #d34e79;
+  margin-left: 3px;
+}
+
+.music-hint.hidden {
+  display: none;
+}
+
+
+/* ========================================
+   15. FULL-SCREEN PHOTO VIEWER
+======================================== */
+
+.modal {
+  position: fixed;
+  inset: 0;
+
+  background: #321322ed;
+
+  z-index: 60;
+
+  display: none;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+}
+
+.modal.show {
+  display: flex;
+}
+
+.modal img {
+  max-width: 92vw;
+  max-height: 84vh;
+
+  object-fit: contain;
+
+  border: 8px solid white;
+
+  box-shadow: 0 20px 70px #0005;
+}
+
+.modal button {
+  position: absolute;
+
+  top: 18px;
+  right: 18px;
+
+  width: 42px;
+  height: 42px;
+
+  border-radius: 50%;
+
+  border: 1px solid #fff8;
+
+  background: #fff2;
+  color: white;
+
+  font-size: 23px;
+}
+
+
+/* ========================================
+   16. SCROLL REVEAL ANIMATION
+======================================== */
+
+.reveal {
+  opacity: 0;
+
+  transform: translate3d(0, 26px, 0);
+
+  transition:
+    opacity 1s cubic-bezier(.2,.7,.2,1),
+    transform 1s cubic-bezier(.16,1,.3,1);
+
+  will-change: opacity, transform;
+}
+
+.reveal.in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+/* ========================================
+   17. FLOATING HEART BALLOONS
+======================================== */
+
+.heart-balloon-layer {
+  position: fixed;
+  inset: 0;
+
+  z-index: 5;
+
+  overflow: hidden;
+  pointer-events: none;
+
+  contain: strict;
+}
+
+.heart-balloon {
+  position: absolute;
+
+  bottom: -55px;
+  left: var(--heart-left);
+
+  color: var(--heart-color);
+
+  font-family: Georgia, serif;
+  font-size: var(--heart-size);
+
+  line-height: 1;
+  opacity: 0;
+
+  text-shadow:
+    0 0 8px currentColor,
+    0 0 16px #ff7fa5,
+    0 3px 12px #9b315644;
+
+  animation: heartBalloonRise
+    var(--heart-duration)
+    linear
+    forwards;
+
+  will-change: transform, opacity;
+}
+
+.heart-balloon::after {
+  content: "";
+
+  position: absolute;
+
+  left: 50%;
+  top: 88%;
+
+  width: 1px;
+  height: 25px;
+
+  background: currentColor;
+  opacity: .42;
+}
+
+
+/* ========================================
+   18. ANIMATIONS
+======================================== */
+
+@keyframes heartPop {
+
+  0% {
+    transform: scale(.65);
+    opacity: 0;
+  }
+
+  45% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+}
+
+@keyframes heartbeat {
+
+  0%, 100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.16);
+  }
+
+}
+
+@keyframes petalFall {
+
+  to {
+    transform: translate3d(40px, 110vh, 0) rotate(300deg);
+    opacity: 0;
+  }
+
+}
+
+@keyframes musicPulse {
+
+  50% {
+    box-shadow:
+      0 0 0 9px #9b31561c,
+      0 8px 24px #7f23433d;
+  }
+
+}
+
+@keyframes hintBreathe {
+
+  0%, 100% {
+    transform: translateY(0);
+    box-shadow: 0 7px 22px #71334e20;
+  }
+
+  50% {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 26px #71334e2c;
+  }
+
+}
+
+@keyframes heartBalloonRise {
+
+  0% {
+    transform: translate3d(0, 0, 0) rotate(-9deg);
+    opacity: 0;
+  }
+
+  8% {
+    opacity: .85;
+  }
+
+  50% {
+    transform: translate3d(var(--heart-drift), -58vh, 0) rotate(8deg);
+    opacity: .75;
+  }
+
+  92% {
+    opacity: .65;
+  }
+
+  100% {
+    transform: translate3d(
+      calc(var(--heart-drift) * -0.35),
+      -115vh,
+      0
+    ) rotate(-7deg);
+
+    opacity: 0;
+  }
+
+}
+
+
+/* ========================================
+   19. TABLET RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 760px) {
+
+  .links {
+    display: none;
+
+    position: absolute;
+
+    top: 62px;
+    right: 12px;
+
+    flex-direction: column;
+    gap: 16px;
+
+    background: #fffaf8;
+
+    padding: 20px;
+
+    border: 1px solid #f0c9d4;
+    border-radius: 10px;
+
+    box-shadow: 0 12px 30px #7f23431a;
+  }
+
+  .links.open {
+    display: flex;
+  }
+
+  .menu {
+    display: block;
+  }
+
+  .timeline:before {
+    left: 11px;
+  }
+
+  .moment,
+  .moment:nth-child(even) {
+    width: 100%;
+    margin: 0;
+    padding: 0 0 35px 42px;
+  }
+
+  .moment:after,
+  .moment:nth-child(even):after {
+    left: -1px;
+    right: auto;
+  }
+
+  .reasons,
+  .wishes {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .photo:nth-child(n) {
+    transform: none;
+  }
+
+  .section {
+    padding: 75px 20px;
+  }
+
+}
+
+
+/* ========================================
+   20. SMALL MOBILE DEVICES
+======================================== */
+
 @media (max-width: 600px) {
-  .photo { padding: 7px 7px 12px; }
+
+  .photo {
+    padding: 7px 7px 12px;
+  }
+
   .photo figcaption {
     font-size: 12px;
     line-height: 1.45;
     min-height: 46px;
     padding: 10px 4px 2px;
   }
+
 }
 
 
-/* Floating heart balloons that gently rise throughout the page */
-.heart-balloon-layer {
-  position: fixed;
-  inset: 0;
-  z-index: 5;
-  overflow: hidden;
-  pointer-events: none;
-  contain: strict;
-}
-.heart-balloon {
-  position: absolute;
-  bottom: -55px;
-  left: var(--heart-left);
-  color: var(--heart-color);
-  font-family: Georgia, serif;
-  font-size: var(--heart-size);
-  line-height: 1;
-  opacity: 0;
-  text-shadow: 0 3px 12px #9b315622;
-  animation: heartBalloonRise var(--heart-duration) linear forwards;
-  will-change: transform, opacity;
-}
-.heart-balloon::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 88%;
-  width: 1px;
-  height: 25px;
-  background: currentColor;
-  opacity: .42;
-}
-@keyframes heartBalloonRise {
-  0% { transform: translate3d(0, 0, 0) rotate(-9deg); opacity: 0; }
-  8% { opacity: .38; }
-  50% { transform: translate3d(var(--heart-drift), -58vh, 0) rotate(8deg); opacity: .32; }
-  92% { opacity: .25; }
-  100% { transform: translate3d(calc(var(--heart-drift) * -0.35), -115vh, 0) rotate(-7deg); opacity: 0; }
-}
-
-/* A clear label tells Krina exactly what the music button does */
-.music-hint {
-  position: fixed;
-  right: 82px;
-  bottom: 28px;
-  z-index: 44;
-  padding: 10px 14px;
-  border: 1px solid #efc2d0;
-  border-radius: 999px;
-  background: #fffaf8;
-  color: #71334e;
-  box-shadow: 0 7px 22px #71334e20;
-  font: 600 11px/1.3 'DM Sans', sans-serif;
-  letter-spacing: .01em;
-  white-space: nowrap;
-  pointer-events: none;
-  animation: hintBreathe 2.8s ease-in-out infinite;
-}
-.music-hint span { color: #d34e79; margin-left: 3px; }
-@keyframes hintBreathe {
-  0%, 100% { transform: translateY(0); box-shadow: 0 7px 22px #71334e20; }
-  50% { transform: translateY(-3px); box-shadow: 0 10px 26px #71334e2c; }
-}
-.music-hint.hidden { display: none; }
 @media (max-width: 480px) {
+
   .music-hint {
     right: 76px;
     bottom: 24px;
+
     max-width: calc(100vw - 145px);
+
     white-space: normal;
     text-align: center;
+
     font-size: 10px;
     padding: 9px 11px;
   }
+
 }
+
+
+@media (max-width: 430px) {
+
+  .reasons,
+  .wishes {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h2 {
+    font-size: 1.25rem;
+  }
+
+  .hero p {
+    font-size: 13px;
+  }
+
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+}
+
+
+/* ========================================
+   21. ACCESSIBILITY AND ANIMATIONS
+======================================== */
+
 @media (prefers-reduced-motion: reduce) {
-  .heart-balloon, .music-hint { animation: none !important; }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+  }
+
+  /* Keep floating heart balloons working on all devices */
+  .heart-balloon {
+    animation: heartBalloonRise
+      var(--heart-duration)
+      linear
+      forwards !important;
+  }
+
+  /* Disable the music hint animation */
+  .music-hint {
+    animation: none !important;
+  }
 }
